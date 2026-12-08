@@ -34,7 +34,7 @@ public class JavaSpringBootAssignment1Application implements CommandLineRunner {
     public void run(String... args) throws Exception {
         // To check the list of beans that are create by the Spring fram work
          // Arrays.stream(context.getBeanDefinitionNames()).forEach(System.out::println);
-        // System.out.println(course);
-        System.out.println(product);
+        System.out.println("Setter Bases Injection: "+course);
+        System.out.println("Constructor Bases Injection: "+ product);
     }
 }
