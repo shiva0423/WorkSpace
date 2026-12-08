@@ -1,3 +1,22 @@
 spring:
   application:
     name: java-spring-boot-assignment-1
+
+trainer:
+  name: Shiva Raju
+  exp: 9.2
+  subject: Core Java
+
+course:
+  name: Full Stack
+  price : 25000
+
+
+category:
+  id: 12
+  name: Electronics
+
+product:
+  name: Mobile
+  brand: Nokia
+  price: 10000
