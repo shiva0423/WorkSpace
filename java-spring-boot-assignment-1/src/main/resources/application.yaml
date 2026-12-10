@@ -2,21 +2,27 @@ spring:
   application:
     name: java-spring-boot-assignment-1
 
-trainer:
-  name: Shiva Raju
-  exp: 9.2
-  subject: Core Java
+feature:
+  color: Metallic-Gray
+  os: IOS
+  memory: 512GB
 
-course:
-  name: Full Stack
-  price : 25000
+mobile:
+  model: IPhone 15ProMax
+  brand : Apple
+  price : 250000
 
 
-category:
-  id: 12
-  name: Electronics
+accessories:
+  name: bat
+  quantity: 10
+sports:
+  name: cricket
+  type: outdoor
+  count: 10
+player:
+  name: Shiva
+  city: Bengalore
+  age: 32
 
-product:
-  name: Mobile
-  brand: Nokia
-  price: 10000
+

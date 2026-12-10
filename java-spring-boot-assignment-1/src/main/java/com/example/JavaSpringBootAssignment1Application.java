@@ -1,52 +1,53 @@
 package com.example;
 
-import com.example.constr.Product;
-import com.example.setters.Course;
-import com.example.setters.Trainer;
-import org.springframework.beans.factory.DisposableBean;
-import org.springframework.beans.factory.InitializingBean;
+import com.example.auto.Restaruant;
+import com.example.constr.Player;
+import com.example.gauto.IGreeter;
+import com.example.jauto.Performer;
+import com.example.setters.Mobile;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
 
-import java.util.Arrays;
-
 @SpringBootApplication
-public class JavaSpringBootAssignment1Application implements CommandLineRunner, InitializingBean, DisposableBean {
+public class JavaSpringBootAssignment1Application implements CommandLineRunner {
 
     @Autowired
     private ApplicationContext context;
 
     @Autowired
-    private Course course;
-    private Product product;
+    private Mobile course;
 
-    // This is constructor base injection
-    public JavaSpringBootAssignment1Application(Product product) {
-        this.product = product;
+    private Player player;
+
+    // This is a constructor base injection impl
+    public JavaSpringBootAssignment1Application(Player player) {
+        this.player = player;
     }
 
+    @Autowired
+    private Restaruant restaruant;
+
+    @Autowired
+    private Performer performer;
+
+    @Autowired
+    public IGreeter greeter;
+
     public static void main(String[] args) {
-		SpringApplication.run(JavaSpringBootAssignment1Application.class, args);
-	}
+        SpringApplication.run(JavaSpringBootAssignment1Application.class, args);
+    }
 
     @Override
     public void run(String... args) throws Exception {
-        // To check the list of beans that are create by the Spring fram work
-         // Arrays.stream(context.getBeanDefinitionNames()).forEach(System.out::println);
-        System.out.println("Setter Bases Injection: "+course);
-        System.out.println("Constructor Bases Injection: "+ product);
+        System.out.println("Setter : " + course);
+        System.out.println("Constructor  : " + player);
+        System.out.println("Auto : ");
+        restaruant.displayMenu().forEach(System.out::println);
+        performer.bandMusic("Happy Birthday");
+        System.out.println(greeter.greetUser("Shiva"));
     }
 
-    @Override
-    public void afterPropertiesSet() throws Exception {
-
-    }
-    
-    @Override
-    public void destroy() throws Exception {
-
-    }
 }
