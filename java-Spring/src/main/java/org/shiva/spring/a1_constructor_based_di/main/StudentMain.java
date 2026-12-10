@@ -11,7 +11,7 @@ public class StudentMain {
         Student student = context.getBean("student", Student.class);
         System.out.println(student);
         /**
-         * Student{studentName='Shiva', studentId=20, studentCity='Bengalore', department=Department{id=null, deptName='CSE', deptHead='RadhaKrishna'}}
+         * Student{studentName='Shiva', studentId=20, studentCity='Bengalore', department=Department{id=10, deptName='CSE', deptHead='RadhaKrishna'}}
          * **/
     }
 }

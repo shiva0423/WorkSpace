@@ -13,6 +13,7 @@ public class Department {
         return id;
     }
 
+    @Value("${student.department.id}")
     public void setId(Integer id) {
         this.id = id;
     }
