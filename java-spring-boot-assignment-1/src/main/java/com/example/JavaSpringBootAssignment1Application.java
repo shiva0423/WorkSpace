@@ -3,6 +3,8 @@ package com.example;
 import com.example.constr.Product;
 import com.example.setters.Course;
 import com.example.setters.Trainer;
+import org.springframework.beans.factory.DisposableBean;
+import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -12,7 +14,7 @@ import org.springframework.context.ApplicationContext;
 import java.util.Arrays;
 
 @SpringBootApplication
-public class JavaSpringBootAssignment1Application implements CommandLineRunner {
+public class JavaSpringBootAssignment1Application implements CommandLineRunner, InitializingBean, DisposableBean {
 
     @Autowired
     private ApplicationContext context;
@@ -36,5 +38,15 @@ public class JavaSpringBootAssignment1Application implements CommandLineRunner {
          // Arrays.stream(context.getBeanDefinitionNames()).forEach(System.out::println);
         System.out.println("Setter Bases Injection: "+course);
         System.out.println("Constructor Bases Injection: "+ product);
+    }
+
+    @Override
+    public void afterPropertiesSet() throws Exception {
+
+    }
+    
+    @Override
+    public void destroy() throws Exception {
+
     }
 }
